@@ -1,0 +1,28 @@
+BIG LOVE — preparação Android (Capacitor)
+
+ESTE ZIP AINDA NÃO É UM APK.
+Ele contém os arquivos web originais e a configuração inicial do Capacitor para gerar o projeto Android.
+
+O que foi conferido:
+- O Firebase Web config está preenchido no www/firebase-config.js.
+- O site usa Firebase JS SDK 10.14.1 via CDN.
+- O projeto contém Authentication por e-mail/senha e Cloud Firestore.
+- A interface é responsiva e mantém o tema preto/vermelho.
+
+Limitações identificadas no código atual:
+- Áudio e vídeo ao vivo não estão implementados.
+- O chat e as salas dependem de regras Firestore corretas e publicadas.
+- Antes de compilar, adicione o domínio localhost aos domínios autorizados do Firebase Authentication se o fluxo de login no WebView exigir isso; teste em aparelho real.
+- O pacote Android nativo ainda precisa ser gerado com Capacitor e compilado com Android SDK/Gradle. Não foi possível produzir/validar APK neste ambiente.
+
+GERAÇÃO DO PROJETO ANDROID (em ambiente com Node.js e Android SDK):
+1. Extraia este ZIP.
+2. Na pasta extraída, execute: npm install
+3. Execute: npx cap add android
+4. Execute: npx cap sync android
+5. Abra a pasta android no Android Studio e gere um APK de debug para teste.
+
+IMPORTANTE:
+- Nunca coloque serviceAccountKey.json, chaves privadas ou tokens de servidor no app.
+- A apiKey do Firebase Web é identificador de cliente; a segurança real depende de Authentication, regras Firestore e restrições adequadas.
+- Teste cadastro, login, redefinição de senha, criação de sala, entrada e envio de mensagens em dois aparelhos/contas antes de distribuir.
