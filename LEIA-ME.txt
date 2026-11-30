@@ -1,0 +1,36 @@
+BIG LOVE — integração Firebase (login e salas online)
+
+O QUE ESTA VERSÃO FAZ
+- Cadastro e login por e-mail e senha (Firebase Authentication).
+- Recuperação de senha por e-mail.
+- Perfil básico com apelido e biografia.
+- Criação/listagem de salas públicas em tempo real (Cloud Firestore).
+- Entrada/saída de participantes e chat de texto da sala em tempo real.
+- Interface preta com detalhes vermelhos.
+
+IMPORTANTE
+Este projeto é uma aplicação web responsiva que pode ser empacotada em APK depois. Não é ainda um APK pronto. Áudio/microfones e vídeo ao vivo não estão implementados. Não há recargas ou pagamentos.
+
+CONFIGURAÇÃO NECESSÁRIA (uma vez)
+1. Entre em https://console.firebase.google.com/ e crie um projeto chamado BIG LOVE.
+2. Em Authentication > Sign-in method, ative E-mail/senha.
+3. Em Firestore Database, crie um banco de dados.
+4. Nas configurações do projeto, adicione um app da Web (ícone </>) e copie a configuração fornecida.
+5. Abra firebase-config.js e substitua os valores de exemplo pelos valores reais do app Web. Não compartilhe esse arquivo publicamente se não quiser revelar seu identificador de projeto; a proteção real está nas regras. Nunca cole aqui senhas, tokens privados ou chaves de conta de serviço.
+6. No Firestore > Rules, publique o conteúdo de firestore.rules.
+7. Hospede os arquivos em um endereço HTTPS (Firebase Hosting é uma opção). Os imports do Firebase usam o SDK oficial via CDN. Não abra index.html diretamente como file://; use hospedagem ou servidor local.
+
+TESTE
+- Abra o site hospedado em dois aparelhos/navegadores.
+- Crie uma conta diferente em cada um.
+- Crie uma sala no primeiro aparelho e confira se aparece no segundo.
+- Entre na sala e teste o chat de texto.
+
+SEGURANÇA E MODERAÇÃO
+- Salas públicas exigem login.
+- Regras Firestore restringem edição de perfis ao próprio usuário e mensagens aos membros da sala.
+- Antes de lançar ao público, adicione ferramentas de denúncia/bloqueio, moderação, limites contra spam e política de privacidade.
+- Para usuários menores, implemente proteção adequada, moderação ativa e controles de privacidade. Não solicite endereço, telefone ou dados sensíveis no perfil.
+
+PRÓXIMA ETAPA
+Depois de configurar o Firebase, envie apenas uma confirmação de que concluiu (não envie senhas). Posso orientar o teste e preparar a etapa de empacotamento Android.
